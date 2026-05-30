@@ -1,0 +1,8 @@
+/* content.css - 这里的样式主要是为了避免与宿主页面冲突，主要样式在 Shadow DOM 中定义 */
+
+/* 确保扩展元素不受宿主页面样式影响 */
+.explain-anywhere-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+}

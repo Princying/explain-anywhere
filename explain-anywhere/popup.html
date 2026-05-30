@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 340px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #e5e5e5;
+    }
+    h1 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #e5e5e5;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: #667eea;
+    }
+    select {
+      cursor: pointer;
+    }
+    .preset-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      flex: 1;
+      padding: 8px;
+      font-size: 12px;
+      background: rgba(102, 126, 234, 0.2);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      border-radius: 6px;
+      color: #e5e5e5;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover {
+      background: rgba(102, 126, 234, 0.3);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+    .hint {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(102, 126, 234, 0.1);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+    .hint strong {
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 划词解释 - 配置</h1>
+  
+  <div class="form-group">
+    <label>快速预设</label>
+    <div class="preset-buttons">
+      <button class="preset-btn" id="deepseekBtn">DeepSeek</button>
+      <button class="preset-btn" id="openaiBtn">OpenAI</button>
+    </div>
+  </div>
+  
+  <div class="form-group">
+    <label for="apiKey">API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-..." />
+  </div>
+  
+  <div class="form-group">
+    <label for="baseUrl">Base URL</label>
+    <input type="text" id="baseUrl" placeholder="https://api.openai.com/v1" />
+  </div>
+  
+  <div class="form-group">
+    <label for="model">模型</label>
+    <select id="model">
+      <option value="deepseek-chat">DeepSeek Chat</option>
+      <option value="deepseek-coder">DeepSeek Coder</option>
+      <option value="gpt-4o">GPT-4o</option>
+      <option value="gpt-4">GPT-4</option>
+      <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+      <option value="claude-3-opus">Claude 3 Opus</option>
+    </select>
+  </div>
+  
+  <div class="form-group">
+    <label for="style">解释风格</label>
+    <select id="style">
+      <option value="simple">简洁</option>
+      <option value="detailed" selected>详细</option>
+      <option value="beginner">小白向</option>
+    </select>
+  </div>
+  
+  <button id="saveBtn">保存配置</button>
+  
+  <div class="hint">
+    <strong>提示：</strong><br />
+    • 先点击上方快速预设按钮，再填入 API Key<br />
+    • DeepSeek Base URL: https://api.deepseek.com/v1<br />
+    • 划选 ≥2 个字符即可触发浮标
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
